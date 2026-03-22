@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Sound Player</title>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    button {
+      background-color: black;
+      color: white;
+      border: 2px solid transparent;
+      padding: 20px 40px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    /* Hover effect: rainbow outline */
+    button:hover {
+      border-image: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet) 1;
+      border-width: 2px;
+      border-style: solid;
+    }
+
+    /* Active (onclick) effect: glowing rainbow */
+    button:active {
+      box-shadow: 0 0 20px 5px red,
+                  0 0 40px 10px orange,
+                  0 0 60px 15px yellow,
+                  0 0 80px 20px green,
+                  0 0 100px 25px blue,
+                  0 0 120px 30px indigo,
+                  0 0 140px 35px violet;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="playRandomSound()">Play Random Sound</button>
+
+  <!-- Audio/Video player -->
+  <audio id="soundPlayer"></audio>
+  <video id="videoPlayer" style="display:none;"></video>
+
+  <script>
+    // List of your sound/video files
+    const files = ["COMBO!.mp3", "HELLCAT.mp3", "rus.mp4", "FAAH.mp4"];
+
+    function playRandomSound() {
+      const randomFile = files[Math.floor(Math.random() * files.length)];
+      const audioPlayer = document.getElementById("soundPlayer");
+      const videoPlayer = document.getElementById("videoPlayer");
+
+      // Reset players
+      audioPlayer.pause();
+      videoPlayer.pause();
+      audioPlayer.style.display = "none";
+      videoPlayer.style.display = "none";
+
+      // Decide whether to use audio or video tag
+      if (randomFile.endsWith(".mp3")) {
+        audioPlayer.src = randomFile;
+        audioPlayer.style.display = "block";
+        audioPlayer.play();
+      } else if (randomFile.endsWith(".mp4")) {
+        videoPlayer.src = randomFile;
+        videoPlayer.style.display = "block";
+        videoPlayer.play();
+      }
+    }
+  </script>
+</body>
+</html>
